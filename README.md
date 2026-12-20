@@ -4,10 +4,6 @@ A register for viewing people and their pets!
 
 ## How to Run the Application
 
-There are two ways to run this application: using a local development environment or using Docker.
-
-### 1. Running Without Docker
-
 #### Prerequisites
 Make sure you have the following installed:
 
@@ -65,27 +61,3 @@ Make sure you have the following installed:
 
    Alternatively, you can start the presentation project directly from your IDE.
 
-### 2. Running With Docker
-
-#### Setup Instructions
-
-1. Create a `.env` file in the solution's root folder.
-2. Copy the following environment variables into the file and replace the placeholders with your own values.
-
-   ```env
-   POSTGRES_DB=DBNAME
-   POSTGRES_USER=POSTGRES_USER
-   POSTGRES_PASSWORD=PASSWORD
-   ```
-
-3. Open a terminal in the solution's root folder.
-4. Run Docker Compose:
-
-   ```bash
-   docker compose up -d
-   ```
-
-5. Check your containers in Docker Desktop. The API, database and angular project should now be running in Docker.
-
-
-The application should now be up and running.
