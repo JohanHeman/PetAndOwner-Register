@@ -1,20 +1,5 @@
 name: petandownerapi
 services:
-  webapi:
-    image: jojodevdocker/petandowner-api:latest
-    pull_policy: always
-    container_name: petandowner-webapi
-    networks: 
-      - petandownerapi
-    environment:
-      - ASPNETCORE_ENVIRONMENT=Development
-      - ConnectionStrings__DbConnection=Host=postgres;Port=5432;Database=${POSTGRES_DB};Username=${POSTGRES_USER};Password=${POSTGRES_PASSWORD}
-    ports:
-      - 5253:8080
-    depends_on:
-      postgres:
-        condition: service_healthy
-    restart: on-failure
 
   postgres:
     container_name: postgres
@@ -34,19 +19,3 @@ services:
       retries: 5
 
     
-  angular:
-    image: jojodevdocker/petandowner-frontend
-    pull_policy: always
-    container_name: petandowner-frontend
-    networks:
-      - petandownerapi
-    ports:
-      - "4200:80"
-    restart: on-failure
-
-volumes:
-  postgresdata:
-
-networks:
-  petandownerapi:
-    name: petandownerapi
